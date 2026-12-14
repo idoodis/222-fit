@@ -8,6 +8,7 @@ import { generateMetadata as genMeta } from "@/lib/seo";
 import Script from "next/script";
 import { Analytics } from "@/components/Analytics";
 import { IntroOffer } from "@/components/intro-offer/IntroOffer";
+import { HolidayEffects } from "@/components/holiday/HolidayEffects";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -61,6 +62,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <IntroOffer />
+        <HolidayEffects />
       </body>
     </html>
   );
