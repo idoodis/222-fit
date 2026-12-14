@@ -23,9 +23,9 @@ const faqs = [
       "For your first session, bring comfortable workout clothes, athletic shoes, a water bottle, and a towel. We provide all necessary equipment. If you have any specific equipment preferences or requirements, let us know in advance.",
   },
   {
-    question: "How long are the training sessions?",
+    question: "How long are the classes?",
     answer:
-      "Most training sessions are 45-60 minutes long. Group classes typically run for 45 minutes, while personal training sessions are usually 60 minutes. Online training sessions can be customized to fit your schedule.",
+      "Group training classes are 1 hour long. Mat Pilates classes are 45 minutes long.",
   },
   {
     question: "Can I try a session before committing?",
@@ -36,11 +36,6 @@ const faqs = [
     question: "What's the cancellation policy?",
     answer:
       "We require 24 hours notice for cancellations. Cancellations made with less than 24 hours notice may be subject to a fee. We understand that emergencies happen, so please contact us if you need to reschedule.",
-  },
-  {
-    question: "Do you offer nutrition guidance?",
-    answer:
-      "Yes! Many of our packages include nutrition guidance. Our trainers can provide general nutrition advice and help you create a meal plan that supports your fitness goals. For more detailed nutrition coaching, we can connect you with a registered dietitian.",
   },
   {
     question: "What's the difference between group training and personal training?",
@@ -101,7 +96,7 @@ export default function FAQPage() {
             href="/contact"
             className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            Book a Free Consultation
+            Contact Us
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </div>

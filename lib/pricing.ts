@@ -9,7 +9,12 @@
  * (Mindbody > Pricing option > "Copy link").
  */
 
-export type PricingPackageId = "drop-in" | "standard" | "premium" | "all-access";
+export type PricingPackageId =
+  | "drop-in"
+  | "standard"
+  | "premium"
+  | "all-access"
+  | "class-pack-10";
 
 export interface PricingPackage {
   id: PricingPackageId;
@@ -17,8 +22,8 @@ export interface PricingPackage {
   description: string;
   /** Whole dollars. */
   price: number;
-  /** Shown after the price: "$100 / month". */
-  period: "month" | "class";
+  /** Shown after the price: "$109 / month". */
+  period: "month" | "class" | "pack";
   /** The headline benefit, e.g. "2 Classes / Week". */
   allowance: string;
   /** Unlimited plans get extra visual emphasis. */
@@ -52,38 +57,50 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     id: "standard",
     name: "Standard Pack",
     description: "Perfect for getting started",
-    price: 100,
+    price: 109,
     period: "month",
     allowance: "1 Class / Week",
     features: [],
     billing: "recurring",
     checkoutUrl:
-      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/po_11kXh8Q6yhVKZFjdkg?mbo_src=po-mgmt-copy-link",
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwBJ?mbo_src=contracts-page",
   },
   {
     id: "premium",
     name: "Premium Pack",
     description: "Great value for regular training",
-    price: 160,
+    price: 175,
     period: "month",
     allowance: "2 Classes / Week",
     features: [],
     billing: "recurring",
     checkoutUrl:
-      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/po_11kXh8Q6yhVKZFjdmh?mbo_src=po-mgmt-copy-link",
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwCK?mbo_src=contracts-page",
   },
   {
     id: "all-access",
     name: "All Access",
     description: "Train as often as you like",
-    price: 200,
+    price: 219,
     period: "month",
     allowance: "Unlimited Classes / Week",
     unlimited: true,
-    features: ["10% off products"],
+    features: ["1 Guest pass free per month"],
     billing: "recurring",
     featured: true,
     checkoutUrl:
-      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/po_11kXh8Q6yhVKZFjdpk?mbo_src=po-mgmt-copy-link",
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwDL?mbo_src=contracts-page",
+  },
+  {
+    id: "class-pack-10",
+    name: "10 Class Pack",
+    description: "Flexible classes, no monthly commitment",
+    price: 250,
+    period: "pack",
+    allowance: "10 Classes",
+    features: ["Use within 60 days of purchase"],
+    billing: "one-time",
+    checkoutUrl:
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/po_11kXh8Q6yhVKZFjdrn?mbo_src=po-mgmt-copy-link",
   },
 ];

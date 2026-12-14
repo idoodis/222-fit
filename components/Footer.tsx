@@ -4,31 +4,16 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   SITE_NAME,
-  DEFAULT_CITY,
   ADDRESS,
   GOOGLE_REVIEWS_URL,
 } from "@/lib/constants";
 import { Phone, MapPin } from "lucide-react";
-import { usePathname } from "next/navigation";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const pathname = usePathname();
-
-  if (pathname === "/group-training-free-class") {
-    return null;
-  }
 
   const footerLinks = {
-    services: [
-      { href: "/services/personal-training", label: "Personal Training" },
-      { href: "/services/group-training", label: "Group Training" },
-      { href: "/services/mat-pilates", label: "Mat Pilates" },
-      { href: "/services/boxing-lessons", label: "Boxing Lessons" },
-      { href: "/services/online-training", label: "Online Training" },
-    ],
     company: [
-      { href: "/about", label: "About Us" },
       { href: "/pricing", label: "Pricing" },
       { href: "/testimonials", label: "Results" },
       { href: "/faq", label: "FAQ" },
@@ -44,7 +29,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-secondary">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="inline-block">
@@ -58,8 +43,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm text-muted-foreground">
-              Premium fitness training in {DEFAULT_CITY}. Transform your body,
-              transform your life.
+              More than a gym. A place to become.
             </p>
             <div className="space-y-2 pt-2">
               <div className="flex items-start gap-2">
@@ -68,9 +52,6 @@ export function Footer() {
                   {ADDRESS.full}
                 </p>
               </div>
-              <p className="text-xs text-muted-foreground pl-6">
-                Personal Training in Carol Stream, IL
-              </p>
               <div className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 text-primary flex-shrink-0" />
                 <a 
@@ -80,27 +61,7 @@ export function Footer() {
                   (224) 493-4062
                 </a>
               </div>
-              <p className="text-xs text-muted-foreground pt-1">
-                Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.
-              </p>
             </div>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="mb-4 text-sm font-semibold">Services</h4>
-            <ul className="space-y-2">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Company */}

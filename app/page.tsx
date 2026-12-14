@@ -1,6 +1,4 @@
 import { SectionHeader } from "@/components/SectionHeader";
-import { ServiceCard } from "@/components/ServiceCard";
-import { BookNowButton } from "@/components/BookNowButton";
 import { LeadForm } from "@/components/LeadForm";
 import { ResultsGallery } from "@/components/ResultsGallery";
 import { TrainerPhoto } from "@/components/TrainerPhoto";
@@ -9,32 +7,15 @@ import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { GoogleReviewsBadge } from "@/components/GoogleReviewsBadge";
 import { FeaturedReviews } from "@/components/FeaturedReviews";
 import { ScheduleWidget } from "@/components/ScheduleWidget";
-import { SERVICES, DEFAULT_CITY, SITE_NAME, ADDRESS } from "@/lib/constants";
+import { SITE_NAME, ADDRESS } from "@/lib/constants";
 import { generateLocalBusinessSchema } from "@/lib/schema";
 import { facebookReviews } from "@/lib/facebook-reviews";
 import { featuredReviews } from "@/lib/featuredReviews";
 import { env } from "@/lib/env";
-import {
-  Dumbbell,
-  Users,
-  Activity,
-  Box,
-  Monitor,
-  CheckCircle,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
-
-const serviceIcons = {
-  "personal-training": Dumbbell,
-  "group-training": Users,
-  "mat-pilates": Activity,
-  "boxing-lessons": Box,
-  "online-training": Monitor,
-};
-
 
 const howItWorks = [
   {
@@ -51,15 +32,15 @@ const howItWorks = [
   },
   {
     step: "3",
-    title: "Transform Your Body",
+    title: "See Your Progress",
     description:
-      "Follow your personalized training plan and watch as you achieve your fitness goals.",
+      "Follow your structured program and watch your strength, performance, and confidence grow.",
   },
 ];
 
 export const metadata: Metadata = {
   title: "Personal Training in Carol Stream, IL | 222 Fit",
-  description: "Premium personal training in Carol Stream, IL. One-on-one training, small group classes, and online coaching designed for sustainable results. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.",
+  description: "More than a gym. A place to become. 222 Fit is a training community in Carol Stream, IL built on purpose, progression, and connection. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.",
 };
 
 export default function HomePage() {
@@ -133,24 +114,30 @@ export default function HomePage() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl relative z-10">
-              Transform Your Body, Transform Your Life
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary relative z-10">
+              Welcome to 222 Fit
+            </p>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl relative z-10">
+              More Than a Gym. A Place to Become.
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground sm:text-xl relative z-10">
-              Premium personal training in Carol Stream, IL. One-on-one training, small group classes, and online coaching designed for sustainable results. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.
+            <p className="mt-6 text-xl font-medium text-foreground sm:text-2xl relative z-10">
+              A training community built on purpose, progression, and connection.
+            </p>
+            <p className="mt-4 text-lg text-muted-foreground relative z-10">
+              Through structured programming, intentional coaching, and a community that believes in showing up for one another, we help individuals build strength, improve performance, and find confidence in what they&apos;re capable of.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center relative z-10">
               <Link
-                href="/contact"
+                href="#class-schedule"
                 className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Book a Free Consultation
+                View Class Schedule
               </Link>
               <Link
-                href="/services"
+                href="/pricing"
                 className="inline-flex items-center justify-center rounded-md border border-primary/30 bg-transparent px-8 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/10 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Learn More
+                See Pricing
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </div>
@@ -160,7 +147,10 @@ export default function HomePage() {
       </section>
 
       {/* Class Schedule */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background py-16 md:py-20">
+      <section
+        id="class-schedule"
+        className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background py-16 md:py-20"
+      >
         <div className="container mx-auto px-4">
           <SectionHeader
             title="Find a Class & Book Online"
@@ -236,66 +226,8 @@ export default function HomePage() {
                     lifting, boxing, and discovering new coffee shops.
                   </p>
                 </div>
-
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                  >
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center rounded-md border border-primary/30 bg-transparent px-6 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/10 hover:border-primary"
-                  >
-                    Book a Free Consultation
-                  </Link>
-                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <SectionHeader
-            title="Personal Training Services in Carol Stream"
-            subtitle="Our Services"
-            description="Comprehensive fitness solutions tailored to your needs"
-          />
-          <div className="mt-6 text-center">
-            <Link
-              href="/personal-trainer-carol-stream"
-              className="inline-flex items-center text-sm font-medium text-primary hover:underline"
-            >
-              Looking for a personal trainer in Carol Stream? Learn more →
-            </Link>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service) => {
-              const Icon = serviceIcons[service.slug as keyof typeof serviceIcons];
-              return (
-                <ServiceCard
-                  key={service.slug}
-                  title={service.title}
-                  description={service.description}
-                  href={`/services/${service.slug}`}
-                  icon={Icon && <Icon className="h-8 w-8" />}
-                />
-              );
-            })}
-          </div>
-          <div className="mt-8 flex justify-center">
-            <Link
-              href="/services/group-training#group-class-schedule"
-              className="inline-flex items-center justify-center rounded-md border border-primary/30 bg-transparent px-6 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/10 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              View Group Class Schedule
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>
