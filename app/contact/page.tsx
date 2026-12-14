@@ -6,8 +6,8 @@ import { generateBreadcrumbSchema } from "@/lib/schema";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 export const metadata = generateMetadata({
-  title: "Contact Us | Book a Free Consultation in Carol Stream, IL",
-  description: `Get in touch with 222 Fit in Carol Stream, IL. Book a free consultation, ask questions, or learn more about our personal training services. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.`,
+  title: "Contact Us | 222 Fit in Carol Stream, IL",
+  description: `Get in touch with 222 Fit in Carol Stream, IL. Ask questions or learn more about our classes and training. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.`,
   path: "/contact",
 });
 
@@ -105,7 +105,7 @@ export default function ContactPage() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="222 Fit location at 503 Thornhill Dr, Carol Stream, IL 60188"
+                title={`222 Fit location at ${ADDRESS.full}`}
               />
             </div>
             <p className="mt-4 text-sm text-muted-foreground text-center">

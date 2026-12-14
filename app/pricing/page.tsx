@@ -7,7 +7,6 @@ import { PRICING_PACKAGES } from "@/lib/pricing";
 import { generateMetadata } from "@/lib/seo";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { Lock } from "lucide-react";
-import Link from "next/link";
 
 export const metadata = generateMetadata({
   title: "Pricing & Packages | Personal Training in Carol Stream, IL",
@@ -31,11 +30,10 @@ export default function PricingPage() {
         <SectionHeader
           title="Choose Your Group Training Plan"
           subtitle="Pricing & Packages"
-          description="Elevate your fitness journey with a variety of group training classes that will leave you feeling inspired and motivated to transform your body and mind."
         />
 
         <div
-          className={`${styles.grid} mx-auto mt-14 grid max-w-7xl gap-x-6 gap-y-10 md:grid-cols-2 xl:grid-cols-4 xl:gap-5`}
+          className={`${styles.grid} mx-auto mt-14 grid max-w-[1400px] gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4`}
         >
           {PRICING_PACKAGES.map((pkg, i) => (
             <Reveal key={pkg.id} delay={i * 80} className="h-full">
@@ -59,19 +57,6 @@ export default function PricingPage() {
 
         <div className="mx-auto max-w-7xl">
           <EveryClassCallout />
-        </div>
-
-        <div className="mt-12 text-center">
-          <p className="text-muted-foreground">
-            All packages can be customized.{" "}
-            <Link
-              href="/contact"
-              className="font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Contact us
-            </Link>{" "}
-            for individual session pricing or custom packages.
-          </p>
         </div>
       </div>
     </>

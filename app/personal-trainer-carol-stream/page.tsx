@@ -1,47 +1,27 @@
 import { SectionHeader } from "@/components/SectionHeader";
-import { ServiceCard } from "@/components/ServiceCard";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { TrustBar } from "@/components/TrustBar";
 import { GoogleReviewsBadge } from "@/components/GoogleReviewsBadge";
 import { FeaturedReviews } from "@/components/FeaturedReviews";
-import { SERVICES, ADDRESS, DEFAULT_CITY, SITE_NAME } from "@/lib/constants";
+import { ADDRESS, SITE_NAME } from "@/lib/constants";
 import { generateMetadata } from "@/lib/seo";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
 import { facebookReviews } from "@/lib/facebook-reviews";
 import { featuredReviews } from "@/lib/featuredReviews";
 import { env } from "@/lib/env";
-import {
-  Dumbbell,
-  Users,
-  Activity,
-  Box,
-  Monitor,
-  CheckCircle,
-  ArrowRight,
-  MapPin,
-  Phone,
-  Mail,
-} from "lucide-react";
+import { CheckCircle, ArrowRight, MapPin, Phone, Mail } from "lucide-react";
 import Link from "next/link";
-
-const serviceIcons = {
-  "personal-training": Dumbbell,
-  "group-training": Users,
-  "mat-pilates": Activity,
-  "boxing-lessons": Box,
-  "online-training": Monitor,
-};
 
 const faqs = [
   {
     question: "Do you offer personal training in Carol Stream?",
     answer:
-      "Yes! 222 Fit is located in Carol Stream, IL at 503 Thornhill Dr. We offer one-on-one personal training sessions, small group classes, mat Pilates, boxing lessons, and online coaching. All services are available to residents of Carol Stream and surrounding areas.",
+      "Yes! 222 Fit is located in Carol Stream, IL at 455 Kehoe Blvd, Unit 113. We offer one-on-one personal training sessions, small group classes, mat Pilates, boxing lessons, and online coaching. All services are available to residents of Carol Stream and surrounding areas.",
   },
   {
     question: "How do I get started with a personal trainer in Carol Stream?",
     answer:
-      "Getting started is easy! Book a free consultation through our contact form or call us at (224) 493-4062. During your consultation, we'll discuss your fitness goals, assess your current level, and recommend the best training program for you. No prior experience is necessary - we work with clients of all fitness levels.",
+      "Getting started is easy! Reach out through our contact form or call us at (224) 493-4062. We'll discuss your fitness goals, assess your current level, and recommend the best training program for you. No prior experience is necessary - we work with clients of all fitness levels.",
   },
   {
     question: "What makes 222 Fit different from other gyms in Carol Stream?",
@@ -61,14 +41,14 @@ const faqs = [
   {
     question: "How much does personal training cost in Carol Stream?",
     answer:
-      "We offer flexible pricing options to fit different budgets and goals. Packages range from drop-in classes at $30 per session to comprehensive monthly packages. Contact us for a free consultation to discuss pricing options and find the best plan for your needs.",
+      "We offer flexible pricing options to fit different budgets and goals. Packages range from drop-in classes at $30 per session to comprehensive monthly packages. Contact us to discuss pricing options and find the best plan for your needs.",
   },
 ];
 
 export const metadata = generateMetadata({
   title: "Personal Trainer in Carol Stream, IL | 222 Fit",
   description:
-    "Find the best personal trainer in Carol Stream, IL. One-on-one training, group classes, and online coaching. Book your free consultation today. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.",
+    "Find the best personal trainer in Carol Stream, IL. One-on-one training, group classes, and online coaching. Serving Carol Stream, Wheaton, Glen Ellyn, and surrounding areas.",
   path: "/personal-trainer-carol-stream",
 });
 
@@ -140,16 +120,16 @@ export default function PersonalTrainerCarolStreamPage() {
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center relative z-10">
               <Link
-                href="/contact"
+                href="/pricing"
                 className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Book a Free Consultation
+                View Pricing
               </Link>
               <Link
-                href="/services"
+                href="/contact"
                 className="inline-flex items-center justify-center rounded-md border border-primary/30 bg-transparent px-8 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/10 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                View Our Services
+                Contact Us
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </div>
@@ -200,36 +180,11 @@ export default function PersonalTrainerCarolStreamPage() {
                 <div>
                   <h3 className="text-xl font-semibold mb-2">Local & Convenient</h3>
                   <p className="text-muted-foreground">
-                    Located in Carol Stream at 503 Thornhill Dr, we're easily accessible to residents of Carol Stream, Wheaton, Glen Ellyn, and surrounding DuPage County areas.
+                    Located in Carol Stream at 455 Kehoe Blvd, Unit 113, we're easily accessible to residents of Carol Stream, Wheaton, Glen Ellyn, and surrounding DuPage County areas.
                   </p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="bg-secondary py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <SectionHeader
-            title="Personal Training Services in Carol Stream"
-            subtitle="Our Services"
-            description="Comprehensive fitness solutions tailored to your needs in Carol Stream, IL"
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service) => {
-              const Icon = serviceIcons[service.slug as keyof typeof serviceIcons];
-              return (
-                <ServiceCard
-                  key={service.slug}
-                  title={service.title}
-                  description={service.description}
-                  href={`/services/${service.slug}`}
-                  icon={Icon && <Icon className="h-8 w-8" />}
-                />
-              );
-            })}
           </div>
         </div>
       </section>
@@ -382,14 +337,14 @@ export default function PersonalTrainerCarolStreamPage() {
               Ready to Start Your Fitness Journey in Carol Stream?
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Book your free consultation today and discover how personalized training can help you achieve your fitness goals.
+              Reach out today and discover how personalized training can help you achieve your fitness goals.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Book a Free Consultation
+                Contact Us
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
               <Link

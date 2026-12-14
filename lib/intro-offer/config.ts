@@ -121,7 +121,6 @@ export const INTRO_OFFER_CONFIG = {
    * pages, legal pages, confirmation pages). Matches the path and its children.
    */
   excludedPaths: [
-    "/group-training-free-class",
     "/thank-you",
     "/privacy",
     "/privacy-policy",

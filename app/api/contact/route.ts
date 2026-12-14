@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { BOOKING_MEMBERSHIPS_URL } from "@/lib/constants";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -104,8 +105,8 @@ export async function POST(request: NextRequest) {
           
           <p>I've received your message and will personally review it as soon as possible. Whether you're looking to build strength, improve confidence, or create a sustainable fitness routine that fits your lifestyle, you're in the right place.</p>
           
-          <p>If you're ready to take the next step, you can explore training options or book your consultation here:<br>
-          <a href="https://www.vagaro.com/222fit/memberships">https://www.vagaro.com/222fit/memberships</a></p>
+          <p>If you're ready to take the next step, you can explore classes and memberships here:<br>
+          <a href="${BOOKING_MEMBERSHIPS_URL}">${BOOKING_MEMBERSHIPS_URL}</a></p>
           
           <p>Otherwise, keep an eye on your inbox — you'll hear back from me shortly.</p>
           

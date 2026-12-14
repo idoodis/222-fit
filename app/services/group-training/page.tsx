@@ -1,7 +1,6 @@
 import { SectionHeader } from "@/components/SectionHeader";
 import { BookingSection } from "@/components/BookingSection";
 import { DEFAULT_CITY } from "@/lib/constants";
-import { FirstClassFreeCta } from "@/components/FirstClassFreeCta";
 import { generateMetadata } from "@/lib/seo";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { CheckCircle } from "lucide-react";
@@ -28,7 +27,6 @@ export default function GroupTrainingPage() {
     { name: "Services", url: "/services" },
     { name: "Group Training", url: "/services/group-training" },
   ]);
-  const firstClassFreeUrl = "/group-training-free-class";
 
   return (
     <>
@@ -113,8 +111,6 @@ export default function GroupTrainingPage() {
               group training programs are designed for all fitness levels and
               led by experienced coaches.
             </p>
-
-            <FirstClassFreeCta href={firstClassFreeUrl} />
           </div>
         </div>
       </section>
