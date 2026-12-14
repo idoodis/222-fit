@@ -63,7 +63,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     features: [],
     billing: "recurring",
     checkoutUrl:
-      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwBJ?mbo_src=contracts-page",
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwGP?mbo_src=contracts-page",
   },
   {
     id: "premium",
@@ -75,7 +75,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     features: [],
     billing: "recurring",
     checkoutUrl:
-      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwCK?mbo_src=contracts-page",
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwHQ?mbo_src=contracts-page",
   },
   {
     id: "all-access",
@@ -89,7 +89,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     billing: "recurring",
     featured: true,
     checkoutUrl:
-      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwDL?mbo_src=contracts-page",
+      "https://go.mindbodyonline.com/book/app/pricing/bus_11kXh8Q6yhVKZkhngw/cntr_11kXh8Q6yhVKZFDwJR?mbo_src=contracts-page",
   },
   {
     id: "class-pack-10",
